@@ -1,2 +1,1 @@
-print(name_df)
-# print(names)
+print(df["salary"].median())
