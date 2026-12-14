@@ -26,5 +26,34 @@ print(total_calories)
 avg_duration = fitness_logs.groupby(["workout_type","coach"])["duration_min"].mean()
 print(avg_duration)
 
+# agg(): Group by workout_type and use named aggregation to compute 
+# total_calories (sum of calories_burned), max_calories 
+# (max of calories_burned), and avg_minutes (mean of duration_min).
 
+group_agg_workout = fitness_logs.groupby("workout_type").agg(
+    total_calories = ("calories_burned","sum"),
+    max_calories = ("calories_burned","max"),
+    avg_minutes = ("duration_min","mean")
+)   
+print(group_agg_workout)
 
+# value_counts(): Count how many sessions each coach led, and check the 
+# normalized proportions (normalize=True) of each member_tier.
+counting_sessions = fitness_logs["coach"].value_counts()
+print(counting_sessions)
+counting_proportions = fitness_logs["member_tier"].value_counts(normalize=True)
+print(counting_proportions)
+
+# pivot_table(): Create a pivot table with member_tier as rows, workout_type 
+# as columns, calories_burned as values, and "mean" as aggfunc 
+# (with fill_value=0).
+
+create_summary_table = fitness_logs.pivot_table(
+    index="member_tier",
+    columns="workout_type",
+    values="calories_burned",
+    aggfunc="mean",
+    fill_value= 0 
+)
+
+print(create_summary_table)
