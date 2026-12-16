@@ -1,0 +1,6 @@
+,ticket_ref,passenger_name,passenger_email,departure_date,return_date,base_fare_usd,trip_days,departure_date_name,total_fare_usd
+0,tk-501,  nischal_karki ,nischal@flymail.com,2026-09-02,2026-09-06,180.0,4,Wednesday,198.00000000000003
+1,TK-502,PRIYA THAPA,priya@example.com,2026-09-14,2026-09-16,240.0,2,Monday,264.0
+2,tk-503,sanjay-bhatta,sanjay@corp.io,2026-10-03,2026-10-10,310.0,7,Saturday,341.0
+3,Tk-504,  kavita shrestha ,kavita@example.com,2026-10-21,2026-10-22,150.0,1,Wednesday,165.0
+4,TK-505,MANOJ_GURUNG,manoj@travel.org,2026-11-08,2026-11-13,275.0,5,Sunday,302.5

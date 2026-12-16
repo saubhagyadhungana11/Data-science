@@ -30,3 +30,24 @@ print(flight_tickets)
 trip_time = flight_tickets[flight_tickets["trip_days"]>=4]
 print(trip_time)
 
+# set_index() and reset_index(): Set ticket_ref as the index in a DataFrame 
+# indexed_tickets, look up one ticket with .loc[...], and then reset the 
+# index (reset_index(drop=True) to discard it or reset_index() to keep it as 
+# a column)
+flight_tickets["ticket_ref"] = flight_tickets["ticket_ref"].str.strip()
+indexed_tickets = flight_tickets.set_index("ticket_ref")
+print(indexed_tickets)
+print(indexed_tickets.loc["tk-501"])
+print(indexed_tickets.reset_index(drop=True))
+
+# Exporting CSV and Excel Files: Add a total_fare_usd column equal to 
+# base_fare_usd * 1.1 (10% tax/fee), and export the resulting DataFrame to 
+# clean_tickets.csv and clean_tickets.xlsx with index=False.
+
+flight_tickets["total_fare_usd"] = flight_tickets["base_fare_usd"] * 1.1
+print(flight_tickets)
+flight_tickets.to_csv("clean_tickets_csv")
+flight_tickets.to_excel("clean_tickets.xlsx")
+
+
+
